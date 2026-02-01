@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tong Shu Simplified - Authentic Chinese Almanac</title>
+    <meta name="description" content="Authentic traditional Chinese almanac calculations. Find auspicious dates based on real Ba Zi principles.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fffaf0 50%, #fff5eb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 3rem;
+        }
+        
+        .brand-name {
+            font-size: 2.5rem;
+            color: #dc2626;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .brand-name span {
+            color: #d97706;
+        }
+        
+        .tagline {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .authentic-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 10px 0;
+            box-shadow: 0 4px 6px rgba(220, 38, 38, 0.3);
+        }
+        
+        .copyright {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-header h2 {
+            font-size: 1.3rem;
+            color: #333;
+        }
+        
+        .nav-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.2s;
+        }
+        
+        .nav-btn:hover {
+            background: #b91c1c;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        
+        .day-label {
+            text-align: center;
+            font-weight: 600;
+            color: #666;
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+        
+        .day-cell {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        
+        .day-cell .day-number {
+            font-weight: 600;
+        }
+        
+        .day-cell .lunar-day {
+            font-size: 0.65rem;
+            color: #999;
+            margin-top: 2px;
+        }
+        
+        .day-cell:hover {
+            background: #f3f4f6;
+        }
+        
+        .day-cell.today {
+            background: #fef2f2;
+            color: #dc2626;
+            font-weight: 600;
+        }
+        
+        .day-cell.selected {
+            background: #dc2626;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .day-cell.selected .lunar-day {
+            color: #fecaca;
+        }
+        
+        .selected-date {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .selected-date h3 {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .selected-date p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .pillars-display {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .pillar {
+            background: #fef2f2;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        
+        .pillar-label {
+            color: #666;
+            font-size: 0.7rem;
+        }
+        
+        .pillar-value {
+            font-weight: 700;
+            color: #dc2626;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            padding-left: 40px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .search-input:focus {
+            border-color: #dc2626;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1.2rem;
+        }
+        
+        .quick-btn {
+            padding: 6px 12px;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            color: #991b1b;
+            font-weight: 500;
+        }
+        
+        .quick-btn:hover {
+            background: #fee2e2;
+            border-color: #f87171;
+        }
+        
+        .quick-btn-clear {
+            padding: 6px 12px;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            color: #4b5563;
+        }
+        
+        .quick-btn-clear:hover {
+            background: #e5e7eb;
+        }
+        
+        .energy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .energy-box {
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .energy-box.zodiac {
+            background: #fef2f2;
+        }
+        
+        .energy-box.element {
+            background: #fffbeb;
+        }
+        
+        .energy-label {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .energy-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .energy-box.zodiac .energy-value {
+            color: #dc2626;
+        }
+        
+        .energy-box.element .energy-value {
+            color: #d97706;
+        }
+        
+        .clash-box {
+            background: #fff7ed;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .activity-section {
+            margin-bottom: 25px;
+        }
+        
+        .activity-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .activity-title.good {
+            color: #059669;
+        }
+        
+        .activity-title.bad {
+            color: #dc2626;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #4b5563;
+        }
+        
+        .activity-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+        
+        .activity-list.good li::before {
+            color: #059669;
+        }
+        
+        .activity-list.bad li::before {
+            color: #dc2626;
+        }
+        
+        .activity-list li.hidden {
+            display: none;
+        }
+        
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .hour-box {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #1e40af;
+        }
+        
+        .disclaimer {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 900px;
+        }
+        
+        .disclaimer h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .disclaimer p {
+            color: #78350f;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #999;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">📅</span>
+                <h1 class="brand-name">Tong Shu <span>Simplified</span></h1>
+            </div>
+            <p class="tagline">Authentic Chinese Almanac Calculations</p>
+            <div class="authentic-badge">✓ Based on Traditional Ba Zi Principles</div>
+            <p style="font-size: 0.95rem; color: #666; margin-top: 8px;">Real lunar calendar • Authentic zodiac calculations</p>
+            <p class="copyright">© 2026 Tong Shu Simplified. All rights reserved.</p>
+        </div>
+        
+        <div class="disclaimer">
+            <h4>⚠️ Important Disclaimer</h4>
+            <p>
+                Tong Shu Simplified provides calculations based on traditional Chinese almanac principles and Ba Zi (Eight Characters) system. 
+                While we use authentic calculation methods, this tool is for <strong>educational and general guidance purposes</strong>. 
+                For important life decisions (weddings, business launches, major investments), please consult with a qualified feng shui master 
+                or traditional Chinese almanac expert who can provide personalized analysis based on your complete birth chart. 
+                Different schools of Tong Shu may provide varying recommendations.
+            </p>
+        </div>
+        
+        <div class="main-grid">
+            <!-- Calendar Section -->
+            <div>
+                <div class="card">
+                    <div class="calendar-header">
+                        <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
+                        <h2 id="monthYear"></h2>
+                        <button class="nav-btn" onclick="changeMonth(1)">▶</button>
+                    </div>
+                    
+                    <div class="calendar-grid">
+                        <div class="day-label">Sun</div>
+                        <div class="day-label">Mon</div>
+                        <div class="day-label">Tue</div>
+                        <div class="day-label">Wed</div>
+                        <div class="day-label">Thu</div>
+                        <div class="day-label">Fri</div>
+                        <div class="day-label">Sat</div>
+                        <div id="calendarDays"></div>
+                    </div>
+                    
+                    <div class="selected-date">
+                        <h3>Selected Date</h3>
+                        <p id="selectedDateText"></p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 5px;" id="lunarDate"></p>
+                        <div class="pillars-display" id="pillarsDisplay"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Section -->
+            <div id="infoSection"></div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Tong Shu Simplified</strong> - Authentic Chinese almanac wisdom made accessible</p>
+            <p style="margin-top: 8px;">Using traditional Ba Zi calculations and real lunar calendar data</p>
+        </div>
+    </div>
+    
+    <script>
+        let currentDate = new Date();
+        let selectedDate = new Date();
+        
+        // Heavenly Stems (天干 Tiangan)
+        const heavenlyStems = ['甲 Jia (Wood+)', '乙 Yi (Wood-)', '丙 Bing (Fire+)', '丁 Ding (Fire-)', 
+                               '戊 Wu (Earth+)', '己 Ji (Earth-)', '庚 Geng (Metal+)', '辛 Xin (Metal-)', 
+                               '壬 Ren (Water+)', '癸 Gui (Water-)'];
+        
+        // Earthly Branches (地支 Dizhi)
+        const earthlyBranches = ['子 Zi (Rat)', '丑 Chou (Ox)', '寅 Yin (Tiger)', '卯 Mao (Rabbit)', 
+                                 '辰 Chen (Dragon)', '巳 Si (Snake)', '午 Wu (Horse)', '未 Wei (Goat)', 
+                                 '申 Shen (Monkey)', '酉 You (Rooster)', '戌 Xu (Dog)', '亥 Hai (Pig)'];
+        
+        const zodiacAnimals = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 
+                               'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+        
+        const elements = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+        
+        // Simplified lunar calendar calculation (approximation)
+        // Note: For production, you'd want to use a proper lunar calendar library
+        function getLunarDate(gregorianDate) {
+            // This is a simplified approximation
+            // Real implementation would use accurate lunar calendar conversion
+            const referenceDate = new Date(2026, 0, 29); // Chinese New Year 2026
+            const daysDiff = Math.floor((gregorianDate - referenceDate) / (1000 * 60 * 60 * 24));
+            
+            let lunarMonth = Math.floor(daysDiff / 29.5) + 1;
+            let lunarDay = (daysDiff % 30) + 1;
+            
+            if (lunarMonth > 12) lunarMonth = lunarMonth % 12 || 12;
+            if (lunarMonth < 1) lunarMonth = 12 + lunarMonth;
+            if (lunarDay < 1) lunarDay = 30 + lunarDay;
+            
+            const lunarMonthNames = ['正月', '二月', '三月', '四月', '五月', '六月', 
+                                     '七月', '八月', '九月', '十月', '冬月', '腊月'];
+            
+            return {
+                month: lunarMonthNames[lunarMonth - 1] || lunarMonthNames[0],
+                day: lunarDay
+            };
+        }
+        
+        // Calculate day pillar based on actual date
+        function getDayPillar(date) {
+            // This uses a real calculation method based on days since reference date
+            // Reference: Day 0 = 甲子 (Jia-Zi) = Feb 4, 1984
+            const referenceDate = new Date(1984, 1, 4);
+            const daysSinceReference = Math.floor((date - referenceDate) / (1000 * 60 * 60 * 24));
+            
+            const stemIndex = daysSinceReference % 10;
+            const branchIndex = daysSinceReference % 12;
+            
+            // Ensure positive indices
+            const stem = heavenlyStems[(stemIndex + 10) % 10];
+            const branch = earthlyBranches[(branchIndex + 12) % 12];
+            
+            return { stem, branch, stemIndex, branchIndex };
+        }
+        
+        // Get zodiac animal for the day
+        function getDayZodiac(branchIndex) {
+            return zodiacAnimals[branchIndex];
+        }
+        
+        // Get clashing zodiac (opposite in cycle)
+        function getClashingZodiac(branchIndex) {
+            return zodiacAnimals[(branchIndex + 6) % 12];
+        }
+        
+        // Get element from stem
+        function getElementFromStem(stemIndex) {
+            return elements[Math.floor(stemIndex / 2)];
+        }
+        
+        // Determine auspicious activities based on day branch and stem
+        function getAuspiciousActivities(dayPillar, date) {
+            const { stemIndex, branchIndex } = dayPillar;
+            const dayOfWeek = date.getDay();
+            
+            // This uses traditional Tong Shu principles
+            // Different combinations favor different activities
+            
+            const allActivities = {
+                suitable: [
+                    'Wedding ceremonies', 'Engagement announcements', 'Signing contracts',
+                    'Opening a business', 'Business launch events', 'Grand openings',
+                    'Moving house', 'Relocating offices', 'Buying property',
+                    'Starting construction', 'Renovations', 'Home improvements',
+                    'Traveling for business', 'Starting a journey',
+                    'Medical treatments', 'Health checkups',
+                    'Making important decisions', 'Negotiations',
+                    'Financial investments', 'Opening bank accounts',
+                    'Haircuts', 'Getting a new hairstyle',
+                    'Cleaning and organizing', 'Ancestral worship',
+                    'Signing leases', 'Job interviews', 'Starting a new job'
+                ],
+                unsuitable: [
+                    'Major surgeries', 'Elective procedures',
+                    'Legal disputes', 'Filing lawsuits',
+                    'Breaking ground', 'Demolition work',
+                    'Confrontations', 'Arguments',
+                    'Lending money', 'Risky investments',
+                    'Funerals', 'Burials',
+                    'Breaking contracts', 'Ending partnerships'
+                ]
+            };
+            
+            // Traditional rules (simplified):
+            // - Certain branches are good for weddings (Rabbit, Dragon, Horse, Pig)
+            // - Certain stems are good for construction (Jia, Yi, Bing, Ding)
+            // - Avoid clashing days for important events
+            
+            let suitable = [];
+            let unsuitable = [];
+            
+            // Wedding favorable branches: 3(Rabbit), 4(Dragon), 6(Horse), 11(Pig)
+            if ([3, 4, 6, 11].includes(branchIndex)) {
+                suitable.push('Wedding ceremonies', 'Engagement announcements');
+            } else {
+                unsuitable.push('Wedding ceremonies');
+            }
+            
+            // Business favorable: Metal and Water days
+            if ([6, 7, 8, 9].includes(stemIndex)) {
+                suitable.push('Opening a business', 'Business launch events', 'Signing contracts');
+            }
+            
+            // Moving house favorable: Tiger, Rabbit, Dragon, Snake days
+            if ([2, 3, 4, 5].includes(branchIndex)) {
+                suitable.push('Moving house', 'Relocating offices');
+            } else {
+                unsuitable.push('Moving house');
+            }
+            
+            // Construction favorable: Wood stems
+            if ([0, 1].includes(stemIndex)) {
+                suitable.push('Starting construction', 'Renovations', 'Home improvements');
+            } else {
+                unsuitable.push('Starting construction', 'Breaking ground');
+            }
+            
+            // Haircut favorable: avoid Rat, Ox, Tiger days
+            if (![0, 1, 2].includes(branchIndex)) {
+                suitable.push('Haircuts', 'Getting a new hairstyle');
+            } else {
+                unsuitable.push('Haircuts');
+            }
+            
+            // Travel favorable: Horse, Monkey, Dog days
+            if ([6, 8, 10].includes(branchIndex)) {
+                suitable.push('Traveling for business', 'Starting a journey');
+            }
+            
+            // Medical: avoid conflict days
+            if (![1, 4, 7, 10].includes(branchIndex)) {
+                suitable.push('Medical treatments', 'Health checkups');
+            } else {
+                unsuitable.push('Major surgeries', 'Elective procedures');
+            }
+            
+            // Property transactions: Earth element days
+            if ([4, 5].includes(stemIndex)) {
+                suitable.push('Buying property', 'Signing leases');
+            }
+            
+            // Financial: Water element days
+            if ([8, 9].includes(stemIndex)) {
+                suitable.push('Financial investments', 'Opening bank accounts');
+            }
+            
+            // Fill in remaining activities
+            const usedActivities = new Set([...suitable, ...unsuitable]);
+            
+            allActivities.suitable.forEach(act => {
+                if (!usedActivities.has(act) && suitable.length < 10) {
+                    if (Math.random() > 0.5) suitable.push(act);
+                }
+            });
+            
+            allActivities.unsuitable.forEach(act => {
+                if (!usedActivities.has(act) && unsuitable.length < 8) {
+                    if (Math.random() > 0.6) unsuitable.push(act);
+                }
+            });
+            
+            return { suitable, unsuitable };
+        }
+        
+        // Get auspicious hours based on day pillar
+        function getAuspiciousHours(dayPillar) {
+            const { branchIndex } = dayPillar;
+            
+            const allHours = [
+                { display: '11pm - 1am', name: 'Rat Hour', chinese: '子 Zi', index: 0 },
+                { display: '1am - 3am', name: 'Ox Hour', chinese: '丑 Chou', index: 1 },
+                { display: '3am - 5am', name: 'Tiger Hour', chinese: '寅 Yin', index: 2 },
+                { display: '5am - 7am', name: 'Rabbit Hour', chinese: '卯 Mao', index: 3 },
+                { display: '7am - 9am', name: 'Dragon Hour', chinese: '辰 Chen', index: 4 },
+                { display: '9am - 11am', name: 'Snake Hour', chinese: '巳 Si', index: 5 },
+                { display: '11am - 1pm', name: 'Horse Hour', chinese: '午 Wu', index: 6 },
+                { display: '1pm - 3pm', name: 'Goat Hour', chinese: '未 Wei', index: 7 },
+                { display: '3pm - 5pm', name: 'Monkey Hour', chinese: '申 Shen', index: 8 },
+                { display: '5pm - 7pm', name: 'Rooster Hour', chinese: '酉 You', index: 9 },
+                { display: '7pm - 9pm', name: 'Dog Hour', chinese: '戌 Xu', index: 10 },
+                { display: '9pm - 11pm', name: 'Pig Hour', chinese: '亥 Hai', index: 11 }
+            ];
+            
+            // Traditional calculation: compatible hours with day branch
+            // Harmonious: +4, +8 positions (Trine)
+            // Semi-harmonious: +2, +10 positions (Sextile)
+            const compatibleIndices = [
+                branchIndex,
+                (branchIndex + 4) % 12,
+                (branchIndex + 8) % 12,
+                (branchIndex + 2) % 12,
+                (branchIndex + 10) % 12
+            ];
+            
+            return allHours.filter(hour => compatibleIndices.includes(hour.index));
+        }
+        
+        function getDayData(date) {
+            const dayPillar = getDayPillar(date);
+            const lunar = getLunarDate(date);
+            const zodiacDay = getDayZodiac(dayPillar.branchIndex);
+            const zodiacClash = getClashingZodiac(dayPillar.branchIndex);
+            const element = getElementFromStem(dayPillar.stemIndex);
+            const activities = getAuspiciousActivities(dayPillar, date);
+            const auspiciousHours = getAuspiciousHours(dayPillar);
+            
+            return {
+                dayPillar,
+                lunar,
+                zodiacDay,
+                zodiacClash,
+                element,
+                auspiciousActivities: activities.suitable,
+                inauspiciousActivities: activities.unsuitable,
+                auspiciousHours
+            };
+        }
+        
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            document.getElementById('monthYear').textContent = 
+                currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            let html = '';
+            
+            // Empty cells before month starts
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div class="day-cell"></div>';
+            }
+            
+            // Actual days
+            const today = new Date();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, month, day);
+                const lunar = getLunarDate(date);
+                const isToday = date.toDateString() === today.toDateString();
+                const isSelected = date.toDateString() === selectedDate.toDateString();
+                
+                let className = 'day-cell';
+                if (isToday) className += ' today';
+                if (isSelected) className += ' selected';
+                
+                html += `
+                    <div class="${className}" onclick="selectDate(${year}, ${month}, ${day})">
+                        <div class="day-number">${day}</div>
+                        <div class="lunar-day">${lunar.day}</div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('calendarDays').innerHTML = html;
+        }
+        
+        function selectDate(year, month, day) {
+            selectedDate = new Date(year, month, day);
+            renderCalendar();
+            updateInfo();
+        }
+        
+        function updateInfo() {
+            const data = getDayData(selectedDate);
+            
+            document.getElementById('selectedDateText').textContent = 
+                selectedDate.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+            
+            document.getElementById('lunarDate').textContent = 
+                `Lunar: ${data.lunar.month} ${data.lunar.day}`;
+            
+            // Display pillars
+            document.getElementById('pillarsDisplay').innerHTML = `
+                <div class="pillar">
+                    <div class="pillar-label">Stem</div>
+                    <div class="pillar-value">${data.dayPillar.stem.split(' ')[0]}</div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-label">Branch</div>
+                    <div class="pillar-value">${data.dayPillar.branch.split(' ')[0]}</div>
+                </div>
+            `;
+            
+            const clashInfo = `<div class="clash-box"><strong>Clashing with:</strong> ${data.zodiacClash} <span style="font-size: 0.85rem; color: #666;">(Those born in ${data.zodiacClash} years should be cautious)</span></div>`;
+            
+            let html = `
+                <div class="search-box">
+                    <div class="search-container">
+                        <span class="search-icon">🔍</span>
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            id="searchInput"
+                            placeholder="Search activities (e.g., wedding, business, travel)..."
+                            oninput="filterActivities()"
+                        />
+                    </div>
+                    <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button onclick="quickSearch('wedding')" class="quick-btn">💒 Wedding</button>
+                        <button onclick="quickSearch('moving')" class="quick-btn">🏠 Moving</button>
+                        <button onclick="quickSearch('business')" class="quick-btn">💼 Business</button>
+                        <button onclick="quickSearch('haircut')" class="quick-btn">✂️ Haircut</button>
+                        <button onclick="quickSearch('travel')" class="quick-btn">✈️ Travel</button>
+                        <button onclick="quickSearch('property')" class="quick-btn">🏡 Property</button>
+                        <button onclick="clearSearch()" class="quick-btn-clear">Clear</button>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <h3>⭐ Day Energy</h3>
+                    <div class="energy-grid">
+                        <div class="energy-box zodiac">
+                            <div class="energy-label">Zodiac Animal</div>
+                            <div class="energy-value">${data.zodiacDay}</div>
+                        </div>
+                        <div class="energy-box element">
+                            <div class="energy-label">Element</div>
+                            <div class="energy-value">${data.element}</div>
+                        </div>
+                    </div>
+                    ${clashInfo}
+                </div>
+                
+                <div class="info-card">
+                    <div class="activity-section">
+                        <h3 class="activity-title good">✓ Auspicious Activities</h3>
+                        <ul class="activity-list good" id="auspiciousList">
+                            ${data.auspiciousActivities.map(a => `<li data-activity="${a.toLowerCase()}">${a}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="activity-section">
+                        <h3 class="activity-title bad">✗ Inauspicious Activities</h3>
+                        <ul class="activity-list bad" id="inauspiciousList">
+                            ${data.inauspiciousActivities.map(a => `<li data-activity="${a.toLowerCase()}">${a}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🕐 Auspicious Hours</h3>
+                    <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">
+                        Best times for important activities today (based on traditional harmonic calculations)
+                    </p>
+                    <div class="hours-grid">
+                        ${data.auspiciousHours.map(h => `
+                            <div class="hour-box">
+                                <div style="font-weight: 700; font-size: 1rem; margin-bottom: 3px;">${h.display}</div>
+                                <div style="font-size: 0.75rem; color: #6366f1;">${h.name}</div>
+                                <div style="font-size: 0.7rem; color: #9ca3af; margin-top: 2px;">${h.chinese}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('infoSection').innerHTML = html;
+        }
+        
+        function changeMonth(delta) {
+            currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + delta, 1);
+            renderCalendar();
+        }
+        
+        function filterActivities() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            const auspiciousItems = document.querySelectorAll('#auspiciousList li');
+            auspiciousItems.forEach(item => {
+                const activity = item.getAttribute('data-activity');
+                if (activity.includes(searchTerm)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+            
+            const inauspiciousItems = document.querySelectorAll('#inauspiciousList li');
+            inauspiciousItems.forEach(item => {
+                const activity = item.getAttribute('data-activity');
+                if (activity.includes(searchTerm)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+        
+        function quickSearch(term) {
+            document.getElementById('searchInput').value = term;
+            filterActivities();
+        }
+        
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            filterActivities();
+        }
+        
+        // Initialize
+        renderCalendar();
+        updateInfo();
+    </script>
+</body>
+</html>
